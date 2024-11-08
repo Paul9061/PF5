@@ -1,0 +1,40 @@
+opam-version: "2.0"
+added: [
+  "doc/fmt" {"D"}
+  "doc/fmt/CHANGES.md" {"F:S4803T1730120665.82"}
+  "doc/fmt/LICENSE.md" {"F:S737T1730120665.82"}
+  "doc/fmt/README.md" {"F:S1125T1730120665.82"}
+  "lib/fmt" {"D"}
+  "lib/fmt/META" {"F:S986T1730120665.81"}
+  "lib/fmt/fmt.a" {"F:S242662T1730120665.81"}
+  "lib/fmt/fmt.cma" {"F:S221168T1730120665.81"}
+  "lib/fmt/fmt.cmi" {"F:S21646T1730120665.81"}
+  "lib/fmt/fmt.cmti" {"F:S137511T1730120665.81"}
+  "lib/fmt/fmt.cmx" {"F:S25307T1730120665.81"}
+  "lib/fmt/fmt.cmxa" {"F:S1482T1730120665.81"}
+  "lib/fmt/fmt.cmxs" {"F:S228552T1730120665.81"}
+  "lib/fmt/fmt.mli" {"F:S26817T1730120665.81"}
+  "lib/fmt/fmt_cli.a" {"F:S7778T1730120665.81"}
+  "lib/fmt/fmt_cli.cma" {"F:S5225T1730120665.81"}
+  "lib/fmt/fmt_cli.cmi" {"F:S858T1730120665.82"}
+  "lib/fmt/fmt_cli.cmti" {"F:S7292T1730120665.82"}
+  "lib/fmt/fmt_cli.cmx" {"F:S861T1730120665.82"}
+  "lib/fmt/fmt_cli.cmxa" {"F:S607T1730120665.82"}
+  "lib/fmt/fmt_cli.cmxs" {"F:S20144T1730120665.82"}
+  "lib/fmt/fmt_cli.mli" {"F:S2263T1730120665.82"}
+  "lib/fmt/fmt_top.a" {"F:S4046T1730120665.82"}
+  "lib/fmt/fmt_top.cma" {"F:S3293T1730120665.82"}
+  "lib/fmt/fmt_top.cmx" {"F:S1331T1730120665.82"}
+  "lib/fmt/fmt_top.cmxa" {"F:S1337T1730120665.82"}
+  "lib/fmt/fmt_top.cmxs" {"F:S18488T1730120665.82"}
+  "lib/fmt/fmt_tty.a" {"F:S10560T1730120665.82"}
+  "lib/fmt/fmt_tty.cma" {"F:S10825T1730120665.82"}
+  "lib/fmt/fmt_tty.cmi" {"F:S1029T1730120665.82"}
+  "lib/fmt/fmt_tty.cmti" {"F:S7952T1730120665.82"}
+  "lib/fmt/fmt_tty.cmx" {"F:S955T1730120665.82"}
+  "lib/fmt/fmt_tty.cmxa" {"F:S849T1730120665.82"}
+  "lib/fmt/fmt_tty.cmxs" {"F:S24976T1730120665.82"}
+  "lib/fmt/fmt_tty.mli" {"F:S2398T1730120665.82"}
+  "lib/fmt/fmt_tty_top_init.ml" {"F:S1262T1730120665.82"}
+  "lib/fmt/opam" {"F:S1359T1730120665.81"}
+]

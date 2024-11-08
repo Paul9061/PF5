@@ -1,0 +1,31 @@
+opam-version: "2.0"
+added: [
+  "bin/ocamlbuild" {"F:S3512200T1730120655.45"}
+  "bin/ocamlbuild.byte" {"F:S617645T1730120655.44"}
+  "bin/ocamlbuild.native" {"F:S3512200T1730120655.45"}
+  "doc/ocamlbuild" {"D"}
+  "doc/ocamlbuild/Changes" {"F:S107098T1730120655.45"}
+  "doc/ocamlbuild/LICENSE" {"F:S26378T1730120655.45"}
+  "doc/ocamlbuild/Readme.md" {"F:S1863T1730120655.45"}
+  "lib/ocamlbuild" {"D"}
+  "lib/ocamlbuild/META" {"F:S200T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild.cmo" {"F:S737T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild.cmx" {"F:S724T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild.o" {"F:S1928T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_pack.cmi" {"F:S191593T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_pack.cmx" {"F:S161347T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_plugin.cmi" {"F:S42311T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_plugin.cmx" {"F:S50666T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_plugin.o" {"F:S8048T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_unix_plugin.cmi" {"F:S343T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_unix_plugin.cmx" {"F:S251T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuild_unix_plugin.o" {"F:S2168T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuildlib.a" {"F:S1548200T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuildlib.cma" {"F:S403972T1730120655.45"}
+  "lib/ocamlbuild/ocamlbuildlib.cmxa" {"F:S3986T1730120655.45"}
+  "lib/ocamlbuild/opam" {"F:S1003T1730120655.45"}
+  "lib/ocamlbuild/signatures.cmi" {"F:S83798T1730120655.45"}
+  "lib/ocamlbuild/signatures.cmti" {"F:S326177T1730120655.45"}
+  "lib/ocamlbuild/signatures.mli" {"F:S35287T1730120655.45"}
+  "man/man1/ocamlbuild.1" {"F:S7863T1730120655.45"}
+]

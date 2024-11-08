@@ -1,0 +1,25 @@
+opam-version: "2.0"
+added: [
+  "doc/react" {"D"}
+  "doc/react/CHANGES.md" {"F:S3058T1730120665.26"}
+  "doc/react/LICENSE.md" {"F:S739T1730120665.26"}
+  "doc/react/README.md" {"F:S1543T1730120665.26"}
+  "doc/react/odoc-pages/index.mld" {"F:S337T1730120665.26"}
+  "lib/react" {"D"}
+  "lib/react/META" {"F:S468T1730120665.26"}
+  "lib/react/opam" {"F:S1094T1730120665.26"}
+  "lib/react/react.a" {"F:S358710T1730120665.26"}
+  "lib/react/react.cma" {"F:S416829T1730120665.26"}
+  "lib/react/react.cmi" {"F:S52866T1730120665.26"}
+  "lib/react/react.cmti" {"F:S268428T1730120665.26"}
+  "lib/react/react.cmx" {"F:S16299T1730120665.26"}
+  "lib/react/react.cmxa" {"F:S460T1730120665.26"}
+  "lib/react/react.cmxs" {"F:S311480T1730120665.26"}
+  "lib/react/react.mli" {"F:S44883T1730120665.26"}
+  "lib/react/react_top.a" {"F:S4078T1730120665.26"}
+  "lib/react/react_top.cma" {"F:S3303T1730120665.26"}
+  "lib/react/react_top.cmx" {"F:S1333T1730120665.26"}
+  "lib/react/react_top.cmxa" {"F:S1339T1730120665.26"}
+  "lib/react/react_top.cmxs" {"F:S18512T1730120665.26"}
+  "lib/react/react_top_init.ml" {"F:S1244T1730120665.26"}
+]

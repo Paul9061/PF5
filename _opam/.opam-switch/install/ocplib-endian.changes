@@ -1,0 +1,44 @@
+opam-version: "2.0"
+added: [
+  "doc/ocplib-endian" {"D"}
+  "doc/ocplib-endian/CHANGES.md" {"F:S1427T1730120682.71"}
+  "doc/ocplib-endian/README.md" {"F:S825T1730120682.71"}
+  "lib/ocplib-endian" {"D"}
+  "lib/ocplib-endian/META" {"F:S630T1730120682.69"}
+  "lib/ocplib-endian/bigstring/endianBigstring.cmi"
+    {"F:S13500T1730120682.69"}
+  "lib/ocplib-endian/bigstring/endianBigstring.cmt"
+    {"F:S159172T1730120682.69"}
+  "lib/ocplib-endian/bigstring/endianBigstring.cmti"
+    {"F:S44847T1730120682.69"}
+  "lib/ocplib-endian/bigstring/endianBigstring.cmx"
+    {"F:S21910T1730120682.69"}
+  "lib/ocplib-endian/bigstring/endianBigstring.ml" {"F:S15169T1730120682.7"}
+  "lib/ocplib-endian/bigstring/endianBigstring.mli" {"F:S4546T1730120682.7"}
+  "lib/ocplib-endian/bigstring/ocplib_endian_bigstring.a"
+    {"F:S67646T1730120682.7"}
+  "lib/ocplib-endian/bigstring/ocplib_endian_bigstring.cma"
+    {"F:S76903T1730120682.7"}
+  "lib/ocplib-endian/bigstring/ocplib_endian_bigstring.cmxa"
+    {"F:S470T1730120682.7"}
+  "lib/ocplib-endian/bigstring/ocplib_endian_bigstring.cmxs"
+    {"F:S69632T1730120682.71"}
+  "lib/ocplib-endian/dune-package" {"F:S2252T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.cmi" {"F:S14288T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.cmt" {"F:S158984T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.cmti" {"F:S45749T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.cmx" {"F:S20694T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.ml" {"F:S14965T1730120682.7"}
+  "lib/ocplib-endian/endianBytes.mli" {"F:S4373T1730120682.7"}
+  "lib/ocplib-endian/endianString.cmi" {"F:S15074T1730120682.7"}
+  "lib/ocplib-endian/endianString.cmt" {"F:S160763T1730120682.7"}
+  "lib/ocplib-endian/endianString.cmti" {"F:S47208T1730120682.7"}
+  "lib/ocplib-endian/endianString.cmx" {"F:S21061T1730120682.7"}
+  "lib/ocplib-endian/endianString.ml" {"F:S15373T1730120682.7"}
+  "lib/ocplib-endian/endianString.mli" {"F:S4790T1730120682.7"}
+  "lib/ocplib-endian/ocplib_endian.a" {"F:S132140T1730120682.7"}
+  "lib/ocplib-endian/ocplib_endian.cma" {"F:S153887T1730120682.7"}
+  "lib/ocplib-endian/ocplib_endian.cmxa" {"F:S1056T1730120682.71"}
+  "lib/ocplib-endian/ocplib_endian.cmxs" {"F:S116016T1730120682.71"}
+  "lib/ocplib-endian/opam" {"F:S1426T1730120682.71"}
+]
