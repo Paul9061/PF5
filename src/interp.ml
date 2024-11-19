@@ -9,16 +9,23 @@ type instruction =
 and program = instruction list
 
 let is_deterministic (prog : program) : bool =
-  failwith "À compléter"
+  List.for_all (fun
+    |Either _ -> false
+    | _ -> true
+  ) prog
 
 let unfold_repeat (prog : program) : program =
-  failwith "À compléter"
+  List.flatten (List.map (fun
+  | Repeat (n, sub_prog) -> List.init n (fun _ -> unfold_repeat sub_prog)
+  | other -> [other]
+  ) prog)
 
 let run_det (prog : program) (p : point) : point list =
   failwith "À compléter"
 
 let target_reached_det (prog : program) (p : point) (target : rectangle) : bool =
-  failwith "À compléter"
+  let final_pos = List.hd (List.rev (run_det prog p)) in
+  in_rectangle target final_pos
   
 let run (prog : program) (p : point) : point list =
   failwith "À compléter"
