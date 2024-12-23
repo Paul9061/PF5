@@ -62,8 +62,12 @@ let run_rect (prog : program) (r : rectangle) : rectangle list =
   execute prog r [r]
 
 
+(* Vérifie si un rectangle est inclus dans un autre *)
 let inclusion (r : rectangle) (t : rectangle) : bool =
-  failwith "À compléter"
+  r.x_min >= t.x_min &&
+  r.x_max <= t.x_max &&
+  r.y_min >= t.y_min &&
+  r.y_max <= t.y_max
 
 let target_reached_rect (prog : program) (r : rectangle) (target : rectangle) : bool =
   failwith "À compléter"
