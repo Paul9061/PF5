@@ -1,7 +1,7 @@
 open Graphics
 open Pf5.Geo
 open Pf5.Interp
-open Unix  (* pour sleepf si besoin *)
+open Unix  
 
 (* ==================== Paramètres par défaut ======================== *)
 
@@ -163,3 +163,114 @@ let animate_move (startp : point) (endp : point) (steps : int) =
     synchronize ();
     sleepf 0.02
   done
+  
+  (* ===================== Exécution d'un programme (1,2,3) ============ *)
+
+let run_program (prog : program) =
+  (* Réinitialiser la tortue et son chemin *)
+  turtle_pos := { x=0.; y=0. };
+  turtle_path := [ { x=0.; y=0. } ];
+
+  let rec interpret p current =
+    match p with
+    | [] -> ()
+    | Move(Translate v) :: rest ->
+      let arrive = { x = current.x +. v.x; y = current.y +. v.y } in
+      animate_move current arrive 50;
+      interpret rest arrive
+    | Move(Rotate _) :: _ ->
+      failwith "Rotate not implemented"
+    | Repeat(n, subp) :: rest ->
+      let loop c k =
+        if k=0 then c
+        else begin
+          interpret subp c;
+          !turtle_pos
+        end
+      in
+      let final = loop current n in
+      interpret rest final
+    | Either(_,_) :: _ ->
+      failwith "Nondeterministic not handled"
+  in
+  interpret prog { x=0.; y=0. }
+
+(* ===================== main ======================================== *)
+
+let main () =
+  Arg.parse options (fun _ -> ()) "Usage: interp [OPTIONS] -prog N";
+  (* Vérif -abs => si on veut clamp, on peut adapter, 
+     ou ignorer si on n'affiche pas le rectangle. 
+     On se contente de checker (0,0) ∈ rectangle. 
+  *)
+  if (!abs_rect).x_min <> 0. || (!abs_rect).y_min <> 0. ||
+     (!abs_rect).x_max <> 0. || (!abs_rect).y_max <> 0.
+  then begin
+    if not (
+      !abs_rect.x_min <= 0. && 0. <= !abs_rect.x_max &&
+      !abs_rect.y_min <= 0. && 0. <= !abs_rect.y_max
+    ) then failwith "Error: the rectangle specified by -abs does not contain (0,0).";
+    use_rectangle := true;
+  end;
+
+  init_graphics ();
+  (* On dessine axes vides au départ *)
+  set_color !bg_color;
+  fill_rect 0 0 !window_width !window_height;
+  draw_axes_graduated ();
+  synchronize ();
+
+  match !program_id with
+  | 1 ->
+    (* Programme 1 : ligne horizontale *)
+    let prog = [
+      Move (Translate { x=150.; y=0. });
+    ] in
+    run_program prog;
+    (* On attend 'x' pour quitter (et on ignore les autres touches) *)
+    while true do
+      let e = wait_next_event [Key_pressed] in
+      if e.key = 'x' then (close_graph (); exit 0)
+    done
+
+  | 2 ->
+    (* Programme 2 : ligne verticale *)
+    let prog = [
+      Move (Translate { x=0.; y=150. });
+    ] in
+    run_program prog;
+    while true do
+      let e = wait_next_event [Key_pressed] in
+      if e.key = 'x' then (close_graph (); exit 0)
+    done
+
+  | 3 ->
+    (* Programme 3 : une grande étoile en 5 segments 
+       => On fait un pentagramme. 
+       On part de (0,0). 
+       On va vers (0,120). 
+       On va vers (100,-150). 
+       On va vers (-130,50). 
+       On va vers (130,50). 
+       On va vers (-100,-150). 
+       => On revient proche du premier. 
+    *)
+    let star_prog = [
+      Move(Translate { x=0.;    y=120. });
+      Move(Translate { x=100.;  y=(-150.) });
+      Move(Translate { x=(-130.); y=50.   });
+      Move(Translate { x=130.;  y=50.    });
+      Move(Translate { x=(-100.); y=(-150.) });
+    ] in
+    run_program star_prog;
+    while true do
+      let e = wait_next_event [Key_pressed] in
+      if e.key = 'x' then (close_graph (); exit 0)
+    done
+
+  | _ ->
+    prerr_endline "Invalid -prog: must be 1..3.";
+    close_graph ();
+    exit 1
+
+let () = main ()
