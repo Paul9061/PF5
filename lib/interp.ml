@@ -94,6 +94,12 @@ let rec all_choices (prog : program) : program list =
       let repeated_prog = List.init n (fun _ -> sub_prog) |> List.flatten in
       all_choices (repeated_prog @ rest)
   
-  let target_reached (prog : program) (p : point) (r : rectangle) : bool =
-    failwith "To be implemented"
+  (* Vérifie si le programme atteint la cible dans tous les cas possibles *)
+let target_reached (prog : program) (p : point) (r : rectangle) : bool =
+  let check_position pos = in_rectangle r pos in
+  let all_executions = all_choices (unfold_repeat prog) in
+  List.for_all (fun deterministic_prog ->
+    let final_positions = run deterministic_prog p in
+    check_position (List.hd (List.rev final_positions))
+  ) all_executions
     
