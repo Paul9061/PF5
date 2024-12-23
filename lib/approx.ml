@@ -111,8 +111,54 @@ let run_polymorphe (transform : transformation -> 'a -> 'a) (prog : program) (i 
   in
   execute prog i [i]
 
+(* Approxime l'exécution d'un programme sur un rectangle *)
 let rec over_approximate (prog : program) (r : rectangle) : rectangle =
-  failwith "À compléter"
+  let apply_transformation rect transform =
+    match transform with
+    | Translate { x; y } -> 
+        { x_min = rect.x_min +. x; x_max = rect.x_max +. x; 
+          y_min = rect.y_min +. y; y_max = rect.y_max +. y }
+    | Rotate (center, angle) -> 
+        let corners = [ 
+          { x = rect.x_min; y = rect.y_min }; 
+          { x = rect.x_min; y = rect.y_max }; 
+          { x = rect.x_max; y = rect.y_min }; 
+          { x = rect.x_max; y = rect.y_max } ] in
+        let rotated_corners = List.map (rotate center angle) corners in
+        let x_coords = List.map (fun p -> p.x) rotated_corners in
+        let y_coords = List.map (fun p -> p.y) rotated_corners in
+        { x_min = List.fold_left min infinity x_coords;
+          x_max = List.fold_left max neg_infinity x_coords;
+          y_min = List.fold_left min infinity y_coords;
+          y_max = List.fold_left max neg_infinity y_coords }
+  in
+
+  let rec execute prog rect =
+    match prog with
+    | [] -> rect
+    | Move t :: rest ->
+        let next_rect = apply_transformation rect t in
+        execute rest next_rect
+    | Repeat (n, sub_prog) :: rest ->
+        let rec repeat_execution count last_rect =
+          if count = 0 then last_rect
+          else
+            let new_rect = execute sub_prog last_rect in
+            repeat_execution (count - 1) new_rect
+        in
+        let repeated_rect = repeat_execution n rect in
+        execute rest repeated_rect
+    | Either (prog1, prog2) :: rest ->
+        let rect1 = execute prog1 rect in
+        let rect2 = execute prog2 rect in
+        let min_x = min rect1.x_min rect2.x_min in
+        let max_x = max rect1.x_max rect2.x_max in
+        let min_y = min rect1.y_min rect2.y_min in
+        let max_y = max rect1.y_max rect2.y_max in
+        let result_rect = { x_min = min_x; x_max = max_x; y_min = min_y; y_max = max_y } in
+        execute rest result_rect
+  in
+  execute prog r
 
 let feasible_target_reached (prog : program) (r : rectangle) (target : rectangle) : bool =
   failwith "À compléter"
