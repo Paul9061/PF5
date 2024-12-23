@@ -109,7 +109,7 @@ let run_polymorphe (transform : transformation -> 'a -> 'a) (prog : program) (i 
         let chosen_prog = if Random.bool () then prog1 else prog2 in
         execute (chosen_prog @ rest) current_state visited
   in
-  execute prog i [i]
+  execute prog i [i]  
 
 (* Approxime l'exécution d'un programme sur un rectangle *)
 let rec over_approximate (prog : program) (r : rectangle) : rectangle =
@@ -160,5 +160,7 @@ let rec over_approximate (prog : program) (r : rectangle) : rectangle =
   in
   execute prog r
 
+(* Vérifie si la cible est atteinte de manière faisable *)
 let feasible_target_reached (prog : program) (r : rectangle) (target : rectangle) : bool =
-  failwith "À compléter"
+  let approx = over_approximate prog r in
+  inclusion approx target
