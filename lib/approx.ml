@@ -87,8 +87,29 @@ let target_reached_rect (prog : program) (r : rectangle) (target : rectangle) : 
       check_final_rect final_rects
     ) all_programs
 
+(* Fonction polymorphe pour exécuter un programme sur un état quelconque *)
 let run_polymorphe (transform : transformation -> 'a -> 'a) (prog : program) (i : 'a) : 'a list =
-  failwith "À compléter"
+  let rec execute prog current_state visited =
+    match prog with
+    | [] -> List.rev visited
+    | Move t :: rest ->
+        let next_state = transform t current_state in
+        execute rest next_state (next_state :: visited)
+    | Repeat (n, sub_prog) :: rest ->
+        let rec repeat_execution count last_state acc =
+          if count = 0 then acc
+          else
+            let new_states = execute sub_prog last_state [] in
+            let final_state = List.hd (List.rev new_states) in
+            repeat_execution (count - 1) final_state (new_states @ acc)
+        in
+        let all_repeated = repeat_execution n current_state [] in
+        execute rest (List.hd all_repeated) (all_repeated @ visited)
+    | Either (prog1, prog2) :: rest ->
+        let chosen_prog = if Random.bool () then prog1 else prog2 in
+        execute (chosen_prog @ rest) current_state visited
+  in
+  execute prog i [i]
 
 let rec over_approximate (prog : program) (r : rectangle) : rectangle =
   failwith "À compléter"
