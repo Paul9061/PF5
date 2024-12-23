@@ -77,8 +77,22 @@ let run (prog : program) (start : point) : point list =
   in
   execute prog start [start]  
 
-  let all_choices (prog : program) : program list =
-    failwith "To be implemented"
+(* Génère toutes les combinaisons possibles des choix 'Either' *)
+let rec all_choices (prog : program) : program list =
+  match prog with
+  | [] -> [[]]
+  | Move t :: rest ->
+      List.map (fun choice -> Move t :: choice) (all_choices rest)
+  | Either (prog1, prog2) :: rest ->
+      let choices1 = all_choices prog1 in
+      let choices2 = all_choices prog2 in
+      let rest_choices = all_choices rest in
+      List.concat_map (fun choice1 -> 
+        List.map (fun choice_rest -> choice1 @ choice_rest) rest_choices
+      ) (choices1 @ choices2)
+  | Repeat (n, sub_prog) :: rest ->
+      let repeated_prog = List.init n (fun _ -> sub_prog) |> List.flatten in
+      all_choices (repeated_prog @ rest)
   
   let target_reached (prog : program) (p : point) (r : rectangle) : bool =
     failwith "To be implemented"
