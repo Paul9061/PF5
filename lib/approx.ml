@@ -32,8 +32,35 @@ let transform_rect (t : transformation) (r : rectangle) : rectangle =
         y_min = List.fold_left min infinity y_coords;
         y_max = List.fold_left max neg_infinity y_coords }
 
+(* Exécute le programme sur un rectangle et retourne la liste des rectangles visités *)
 let run_rect (prog : program) (r : rectangle) : rectangle list =
-  failwith "À compléter"
+  let rec execute (prog : program) (current_rect : rectangle) (visited : rectangle list) =
+    match prog with
+    | [] -> List.rev visited
+    | Move t :: rest ->
+        let next_rect = transform_rect t current_rect in
+        execute rest next_rect (next_rect :: visited)
+    | Repeat (n, sub_prog) :: rest ->
+      let rec repeat_execution count last_rect acc =
+        if count = 0 then acc
+        else
+          let new_rects = execute sub_prog last_rect [last_rect] in
+          let computed_rects = List.tl new_rects in
+          let reversed_computed = List.rev computed_rects in
+          let acc = reversed_computed @ acc in
+          let final_rect = List.hd (List.rev new_rects) in
+          repeat_execution (count - 1) final_rect acc
+      in
+      let all_repeated = repeat_execution n current_rect [] in
+      let final_after_repeat = List.hd (List.rev all_repeated) in
+      execute rest final_after_repeat (all_repeated @ visited)
+
+    | Either (prog1, prog2) :: rest ->
+        let chosen_prog = if Random.bool () then prog1 else prog2 in
+        execute (chosen_prog @ rest) current_rect visited
+  in
+  execute prog r [r]
+
 
 let inclusion (r : rectangle) (t : rectangle) : bool =
   failwith "À compléter"
