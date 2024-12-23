@@ -69,8 +69,23 @@ let inclusion (r : rectangle) (t : rectangle) : bool =
   r.y_min >= t.y_min &&
   r.y_max <= t.y_max
 
+(* Vérifie si la cible est atteinte en fin d'exécution *)
 let target_reached_rect (prog : program) (r : rectangle) (target : rectangle) : bool =
-  failwith "À compléter"
+  let check_final_rect rects =
+    let final_rect = List.hd (List.rev rects) in
+    inclusion final_rect target
+  in
+
+  if is_deterministic prog then
+    let final_rects = run_rect prog r in
+    check_final_rect final_rects
+  else
+    let unfolded_prog = unfold_repeat prog in
+    let all_programs = all_choices unfolded_prog in
+    List.for_all (fun deterministic_prog ->
+      let final_rects = run_rect deterministic_prog r in
+      check_final_rect final_rects
+    ) all_programs
 
 let run_polymorphe (transform : transformation -> 'a -> 'a) (prog : program) (i : 'a) : 'a list =
   failwith "À compléter"
