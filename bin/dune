@@ -1,3 +1,6 @@
 (executable
-	(public_name interp)
-	(libraries graphics pf5))
+ (name interp)
+ (public_name interp)
+ (modules interp)
+ (libraries graphics pf5 unix)
+)
