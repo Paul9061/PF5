@@ -1,4 +1,7 @@
-_build
-_opam
-pf5.opam
+_build/
+_opam/
+*.opam.locked
+*.cmi
+*.cmo
+*.cmx
 *~
